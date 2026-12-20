@@ -1,8 +1,7 @@
-"""Lionare Terminal 0.1 — integrated SEC company workstation."""
+"""Local JSON API for the native Lionare Professional Terminal."""
 
 import json
 import csv
-import mimetypes
 import time
 from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -14,8 +13,6 @@ import polars as pl
 from lqie.data.lake import DataLakeClient, LakePaths
 from lqie.models.fundamental_trend import forecast_annual_metric
 
-APP_DIR = Path(__file__).resolve().parent
-STATIC_DIR = (APP_DIR / "static").resolve()
 LAKE = LakePaths().ensure()
 
 FACTS_PATH = LAKE.silver / "fundamentals" / "sec_selected_facts.parquet"
@@ -437,18 +434,8 @@ class Handler(BaseHTTPRequestHandler):
                     self.send_json({})
                 return
 
-            relative = "index.html" if path == "/" else path.lstrip("/")
-            target = (STATIC_DIR / relative).resolve()
-
-            if not target.is_relative_to(STATIC_DIR) or not target.is_file():
-                self.error(404, "File not found")
-                return
-
-            content_type = mimetypes.guess_type(target.name)[0]
-            self.send_bytes(
-                target.read_bytes(),
-                content_type or "application/octet-stream",
-            )
+            self.error(404, "Unknown API endpoint")
+            return
 
         except FileNotFoundError as exc:
             self.error(503, str(exc))

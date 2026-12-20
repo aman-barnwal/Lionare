@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 PYTHON_BIN="${PYTHON_BIN:-python3.12}"
-TORCH_MODE="${1:-cu130}"
+TORCH_MODE="${1:-cpu}"
 
 if ! command -v "$PYTHON_BIN" >/dev/null 2>&1; then
     echo "Python 3.12 is required."
@@ -42,7 +42,7 @@ case "$TORCH_MODE" in
             --index-url https://download.pytorch.org/whl/cpu
         ;;
     *)
-        echo "Usage: ./scripts/install.sh [cu130|cpu]"
+        echo "Usage: ./scripts/install.sh [cpu|cu130]"
         exit 1
         ;;
 esac
