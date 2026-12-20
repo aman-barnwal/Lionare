@@ -28,7 +28,7 @@ if sys.version_info[:2] != (3, 12):
 python -m pip install --upgrade pip
 
 echo "Installing LQIE and all Python dependencies..."
-python -m pip install -e ".[all]"
+python -m pip install -e ".[dev,data,patterns,openbb]"
 
 case "$TORCH_MODE" in
     cu130)
