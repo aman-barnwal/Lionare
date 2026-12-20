@@ -47,6 +47,9 @@ case "$TORCH_MODE" in
         ;;
 esac
 
+echo "Installing native desktop dependencies..."
+python -m pip install -r apps/lionare_desktop/requirements.txt
+
 echo "Checking dependency consistency..."
 python -m pip check
 
@@ -58,6 +61,7 @@ import polars
 import duckdb
 import pyarrow
 import sklearn
+import PySide6
 from openbb import obb
 
 print("NumPy:", numpy.__version__)
@@ -67,6 +71,7 @@ print("Polars:", polars.__version__)
 print("DuckDB:", duckdb.__version__)
 print("PyArrow:", pyarrow.__version__)
 print("Scikit-learn:", sklearn.__version__)
+print("PySide6:", PySide6.__version__)
 print("OpenBB providers:", sorted(obb.coverage.providers))
 print("Installation verification complete.")
 PY

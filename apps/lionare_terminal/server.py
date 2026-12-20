@@ -452,10 +452,9 @@ def main():
     host, port = "127.0.0.1", 8765
 
     if not FACTS_PATH.is_file():
-        raise SystemExit(
-            f"Missing SEC facts Parquet: {FACTS_PATH}. "
-            "Run the SEC ingestion script first."
-        )
+        print(f"WARNING: SEC fundamentals dataset not found: {FACTS_PATH}")
+        print("Company financial data will be unavailable until ingestion completes.")
+
 
     print("==========================================")
     print("       LIONARE TERMINAL v0.1")
