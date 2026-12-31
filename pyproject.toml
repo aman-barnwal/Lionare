@@ -1,8 +1,14 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "lionare-lqie"
 version = "0.4.0"
+description = "Quantitative finance, financial data engineering, forecasting and risk analytics engine for Lionare."
+readme = "README.md"
 requires-python = ">=3.12,<3.14"
+
 dependencies = [
     "numpy>=2.0",
 ]
@@ -20,6 +26,18 @@ data = [
     "scikit-learn>=1.9",
 ]
 
+patterns = [
+    "pandas",
+    "TA-Lib",
+    "pytrendline",
+    "ruptures",
+    "harmonicpatterns",
+]
+
+ml = [
+    "torch>=2.0",
+]
+
 openbb = [
     "openbb-core[pandas]",
     "openbb-sec",
@@ -30,6 +48,25 @@ openbb = [
 ]
 
 all = [
-    "lionare-lqie[dev,data,openbb]",
+    "pytest>=9.0",
+    "polars>=2.1",
+    "pyarrow",
+    "duckdb",
+    "scikit-learn>=1.9",
+    "pandas",
+    "TA-Lib",
+    "pytrendline",
+    "ruptures",
+    "harmonicpatterns",
+    "torch>=2.0",
+    "openbb-core[pandas]",
+    "openbb-sec",
+    "openbb-fred",
+    "openbb-cboe",
+    "openbb-nasdaq",
+    "openbb-news",
 ]
 
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["lqie*"]

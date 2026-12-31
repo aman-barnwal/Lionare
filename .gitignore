@@ -1,15 +1,21 @@
 # Python environments
-.venv/
-venv/
-env/
+/venv/
+/venvs/
+/.venv/
+/.venv-*/
 
-# Python cache
+**/venv/
+**/venvs/
+**/.venv/
+**/.venv-*/
+
+# Python caches
 __pycache__/
 *.py[cod]
 *.pyo
-
-# Testing
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .coverage
 htmlcov/
 
@@ -17,65 +23,39 @@ htmlcov/
 build/
 dist/
 *.egg-info/
+wheelhouse/
 
-# IDE
-.vscode/
-.idea/
-
-# OS
-.DS_Store
-Thumbs.db
+# Node
+node_modules/
 
 # Secrets
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
 
-# Environments
-venv/
-.venv/
+# Root-level local data and generated output
+/data/
+/datasets/
+/outputs/
+/logs/
+/checkpoints/
+/artifacts/
 
-# Financial datasets
-datasets/
-*.parquet
+# Logs and backups
+*.log
+*.backup
+*.bak
 
-# Model checkpoints
-checkpoints/
-artifacts/
-*.pt
-*.pth
-*.ckpt
-*.safetensors
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
 
-# Credentials
-.env
-.env.*
-!.env.example
-
-# Python caches
-__pycache__/
-.pytest_cache/
-*.py[cod]
-
-# Python virtual environments - never commit
-/.venv/
-/.venv-*/
-/.venv-desktop/
-/venv/
-/venvs/
-**/.venv/
-**/.venv-*/
-**/venv/
-**/venvs/
-
-# Python generated files
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-htmlcov/
-
-# Isolated MLFinPy environment
+# Hidden local virtual environments
 /.venvs/
+**/.venvs/
