@@ -8,6 +8,8 @@ from pathlib import Path
 
 import polars as pl
 
+from lqie import __version__
+
 from lqie.data.lake import LakePaths, write_parquet
 from lqie.features.pattern_features import build_pattern_feature_row
 from lqie.patterns import PatternEngine
@@ -15,7 +17,7 @@ from lqie.patterns import PatternEngine
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Run LQIE 0.5 pattern analysis."
+        description="Run LQIE pattern analysis."
     )
 
     parser.add_argument("--file", required=True)
@@ -39,7 +41,7 @@ def main():
     else:
         raise SystemExit("Input must be CSV or Parquet.")
 
-    print("========== LQIE 0.5 PATTERN ANALYSIS ==========")
+    print(f"========== LQIE {__version__} PATTERN ANALYSIS ==========")
     print("Symbol:", args.symbol.upper())
     print("Timeframe:", args.timeframe)
     print("Input:", source)

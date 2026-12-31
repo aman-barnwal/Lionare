@@ -61,3 +61,8 @@ When the desktop runs on Windows, its home directory differs from the WSL home d
 ## Design and licensing
 
 The layout is an original Lionare interface and does not reproduce Bloomberg or Fincept branding/assets. Review Qt/PySide6 licensing obligations before commercial distribution.
+
+
+## LQIE 0.5.0 integration status
+
+The desktop continues to consume structured results through `apps/lionare_api/`; it does not directly train or load the research MLP. LQIE 0.5 adds reusable chronological splitting, train-only scaling, supervised training/evaluation utilities, and local checkpoint handling in the Python engine. These are research/development capabilities and do not provide trained production weights or establish live predictive performance. See [the engine model cards](../../docs/models/model-cards/README.md) and [the training/evaluation guide](../../docs/architecture/training-evaluation.md).

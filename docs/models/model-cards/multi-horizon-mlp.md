@@ -10,10 +10,18 @@
 - Default output horizons: 1, 5, and 20 steps.
 - A linear head emits one value per configured horizon.
 
-## Intended use
+## LQIE 0.5 training support
 
-An experimental numerical forecasting architecture for research in LQIE.
+`lqie.training` provides chronological splitting, expanding-window folds, a standardizer
+that can be fitted on training rows only, supervised MLP training with validation-based
+early stopping, batched prediction, regression metrics, and local checkpoint save/load.
+The caller is responsible for constructing leakage-safe features and targets and for
+choosing a valid time-based training/validation/test schedule.
 
 ## Evidence and limitations
 
-The source establishes the network architecture and shape/gradient tests. It does not establish a production feature schema, trained checkpoint, training dataset, calibration, walk-forward results, benchmark superiority, or live predictive performance. Do not interpret the outputs as investment advice or guaranteed returns.
+The repository tests the architecture and the generic training/evaluation code on
+synthetic numerical arrays. It does not ship trained model weights, a licensed production
+training dataset, calibrated uncertainty, walk-forward results on real market data,
+benchmark superiority, or validated live predictive performance. No profitability claim
+is made. Outputs are research artifacts, not investment advice.

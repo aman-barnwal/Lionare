@@ -6,7 +6,7 @@ Lionare is a research and development platform combining a native desktop workst
 
 - **Project status:** Active research and development
 - **Python distribution:** `lionare-lqie`
-- **Current package version:** `0.4.0`
+- **Current package version:** `0.5.0`
 - **Python:** `>=3.12,<3.14`
 
 > Lionare is analytical software, not a broker, execution venue, investment adviser, or guarantee of returns. Experimental models and pattern detections must be independently validated before use.
@@ -36,6 +36,7 @@ A modular quantitative computation engine containing financial calculations, qua
 | `patterns/` | Candlestick, harmonic, trendline, regime, and indicator analysis |
 | `models/forecasting/` | Neural forecasting architectures, including `MultiHorizonMLP` |
 | `models/baselines/` | Deterministic research baselines, including annual fundamental trends |
+| `training/` | Chronological splits, train-only scaling, MLP training, checkpoints, and regression evaluation |
 
 The presence of a model architecture does not imply that trained weights, a production training pipeline, or validated out-of-sample performance are available. See [model cards](docs/models/model-cards/README.md).
 
@@ -63,6 +64,7 @@ Lionare/
 │   ├── features/                   # Feature engineering
 │   ├── finance/                    # Financial mathematics
 │   ├── models/{forecasting,baselines}/
+│   ├── training/                  # Chronological training and evaluation utilities
 │   ├── patterns/                   # Pattern and indicator engines
 │   └── quant/                      # Quantitative methods
 ├── tests/
@@ -114,11 +116,16 @@ python -m compileall -q src apps scripts tests
 
 See [development setup](docs/development/setup.md), [testing](docs/development/testing.md), and [contribution guidelines](CONTRIBUTING.md).
 
+
+## LQIE 0.5 training and evaluation
+
+LQIE 0.5 adds chronological splits, expanding-window folds, train-only feature scaling, supervised MLP training with validation early stopping, local checkpoint handling, and per-horizon regression metrics. Install the optional ML dependency with `pip install -e '.[ml]'`. See [the training and evaluation guide](docs/architecture/training-evaluation.md). These utilities do not imply trained production weights or validated real-market performance.
+
 ## Current limitations
 
 - Market-data availability depends on configured providers and local ingestion; the platform must not fabricate live prices or candles.
 - The desktop chart area and some market views remain placeholders until suitable data feeds and adapters are integrated.
-- The multi-horizon MLP is an architecture; this repository does not establish production training, trained weights, or validated out-of-sample forecasts.
+- The multi-horizon MLP now has generic training/evaluation utilities, but no trained weights, production dataset, calibration evidence, or validated out-of-sample performance are shipped.
 - The fundamental trend routine is an experimental historical baseline, not a share-price forecast.
 - Pattern scores and harmonic completion levels are algorithmic outputs, not probabilities of profit.
 - Backtesting, transaction costs, data quality, look-ahead prevention, and walk-forward validation remain essential before any research output is used for decisions.
