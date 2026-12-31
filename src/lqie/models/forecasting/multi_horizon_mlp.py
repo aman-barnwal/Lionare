@@ -24,7 +24,9 @@ class MultiHorizonMLP(nn.Module):
             raise ValueError("dropout must be in [0, 1)")
 
         self.input_dim = input_dim
-        self.horizons = horizons
+        self.horizons = tuple(horizons)
+        self.hidden_dims = tuple(hidden_dims)
+        self.dropout = float(dropout)
 
         layers = []
         previous_dim = input_dim

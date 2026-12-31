@@ -11,6 +11,7 @@ LQIE (Lionare Quantitative Intelligence Engine) is a deterministic/statistical/M
 - `patterns/`: OHLCV normalization, candlesticks, indicators, harmonic structures, trendlines, and regime changes.
 - `models/forecasting/`: neural forecasting architectures.
 - `models/baselines/`: transparent deterministic research baselines.
+- `training/`: chronological splits, train-only scaling, MLP training, checkpoints, and regression evaluation.
 
 ## Analytical lifecycle
 

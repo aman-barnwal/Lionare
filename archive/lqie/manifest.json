@@ -1,0 +1,14 @@
+{
+  "archive_schema": 1,
+  "created_utc": "2026-12-31T19:35:52Z",
+  "snapshots": {
+    "0.1.0": {"source_ref": "dev/lqie-0.3", "source_commit": "9fd5ab1d7e2fbecd43540e3233609275c0786e41", "path": "versions/0.1.0"},
+    "0.2.0": {"source_ref": "dev/lqie-0.3", "source_commit": "9fd5ab1d7e2fbecd43540e3233609275c0786e41", "path": "versions/0.2.0"},
+    "0.3.0": {"source_ref": "dev/lqie-0.3", "source_commit": "9fd5ab1d7e2fbecd43540e3233609275c0786e41", "path": "versions/0.3.0"},
+    "0.4.0": {"source_ref": "main", "source_commit": "f5df377bccf57f3b154c9cde402fc0ad1e96f299", "path": "versions/0.4.0"}
+  },
+  "original_model_layouts": {
+    "dev-lqie-0.3": {"source_commit": "9fd5ab1d7e2fbecd43540e3233609275c0786e41", "path": "model-history/dev-lqie-0.3"},
+    "dev-lqie-0.4": {"source_commit": "f090092b5cc8b77b8e6b95f6623f85da16fc2e18", "path": "model-history/dev-lqie-0.4"}
+  }
+}
