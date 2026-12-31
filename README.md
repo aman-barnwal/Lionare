@@ -1,122 +1,128 @@
 # Lionare
 
-### Financial Intelligence Workstation
+**Financial Intelligence Workstation**
 
-Lionare is a financial intelligence research and development
-platform combining a native desktop workstation, a browser-based
-terminal, financial data infrastructure and the Lionare
-Quantitative Intelligence Engine (LQIE).
+Lionare is a research and development platform combining a native desktop workstation, a local Python API, financial data infrastructure, and the **Lionare Quantitative Intelligence Engine (LQIE)**.
 
-**Status:** Active Research and Development
-**LQIE package version:** 0.4.0
+- **Project status:** Active research and development
+- **Python distribution:** `lionare-lqie`
+- **Current package version:** `0.4.0`
+- **Python:** `>=3.12,<3.14`
 
-## Platform Components
+> Lionare is analytical software, not a broker, execution venue, investment adviser, or guarantee of returns. Experimental models and pattern detections must be independently validated before use.
 
-### 1. Lionare Desktop
-A native Windows application built with PySide6.
+## Platform components
 
-Location: `apps/lionare_desktop/`
+### Native desktop — `apps/lionare_desktop/`
 
-### 2. Lionare Terminal
-A browser-based financial research interface and local Python service.
+A PySide6 desktop application with Dashboard, Markets, Equity, Portfolio, News, Quant Lab, Data Lake, and System workspaces. The desktop communicates with the local API; it does not launch a browser interface.
 
-Location: `apps/lionare_terminal/`
+### Local API — `apps/lionare_api/`
 
-Default address: `http://127.0.0.1:8765`
+A local Python service used by the desktop application. Its default endpoint is `http://127.0.0.1:8765`. It is an internal service, not a browser-based terminal.
 
-### 3. LQIE
-The quantitative computation engine powering financial calculations,
-statistical analysis, forecasting, pattern detection and risk analytics.
+### LQIE — `src/lqie/`
 
-Location: `src/lqie/`
+A modular quantitative computation engine containing financial calculations, quantitative methods, data infrastructure, feature engineering, technical-pattern analysis, and experimental forecasting models.
 
-Python distribution: `lionare-lqie`
+## LQIE modules
 
-## Financial Data Infrastructure
+| Module | Responsibility |
+|---|---|
+| `finance/` | Returns, valuation, and financial risk calculations |
+| `quant/` | Probability, matrices, regression, simulation, and quantitative risk |
+| `data/` | Canonical schemas, provider adapters, and Data Lake interfaces |
+| `features/` | Derived feature construction from analytical outputs |
+| `patterns/` | Candlestick, harmonic, trendline, regime, and indicator analysis |
+| `models/forecasting/` | Neural forecasting architectures, including `MultiHorizonMLP` |
+| `models/baselines/` | Deterministic research baselines, including annual fundamental trends |
 
-Lionare uses local Parquet datasets, Polars and DuckDB for
-financial data storage and analytical querying.
+The presence of a model architecture does not imply that trained weights, a production training pipeline, or validated out-of-sample performance are available. See [model cards](docs/models/model-cards/README.md).
 
-Default data lake location: `~/lionare-data`
-
-Data availability depends on local ingestion and provider access.
-
-
-## Architecture
+## Repository layout
 
 ```text
-                 LIONARE PLATFORM
-                        |
-          +-------------+-------------+
-          |             |             |
-       Desktop       Terminal        LQIE
-       PySide6       Browser UI      Engine
-          |             |             |
-          +-------------+-------------+
-                        |
-              Financial Data Lake
-                        |
-              Parquet / DuckDB
-                        |
-                Data Providers
+Lionare/
+├── apps/
+│   ├── lionare_api/                 # Local desktop backend service
+│   └── lionare_desktop/             # Native PySide6 application
+├── benchmarks/                      # Reproducible performance benchmarks
+├── docs/
+│   ├── architecture/               # Platform and LQIE architecture
+│   ├── development/                # Setup and testing guides
+│   ├── models/model-cards/          # Model documentation and limitations
+│   ├── operations/                 # Data Lake and ingestion operations
+│   └── releases/                   # Release process and checklists
+├── scripts/
+│   ├── ingestion/                  # Public-data ingestion jobs
+│   ├── lqie/                       # Pattern runner and run manager
+│   ├── monitoring/                 # Operational monitoring
+│   └── install.sh                  # Unified Linux/WSL installer
+├── src/lqie/
+│   ├── data/{lake,providers}/       # Storage and data adapters
+│   ├── features/                   # Feature engineering
+│   ├── finance/                    # Financial mathematics
+│   ├── models/{forecasting,baselines}/
+│   ├── patterns/                   # Pattern and indicator engines
+│   └── quant/                      # Quantitative methods
+├── tests/
+│   ├── unit/{finance,models,patterns,quant}/
+│   └── integration/{data,providers}/
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── launch.sh
+└── pyproject.toml
+```
 
-## Development Setup
+## Installation — WSL / Linux
 
-Requirements:
-
-- Python 3.12
-- Git
-- WSL Ubuntu or compatible Linux environment
-- Windows Python for the native Windows desktop
-- CUDA-compatible hardware for GPU acceleration
-
-Clone the repository:
+Use Python 3.12. From the repository root:
 
 ```bash
-git clone https://github.com/aman-barnwal/Lionare.git
-cd Lionare
-`git clone https://github.com/aman-barnwal/Lionare.git`
+bash scripts/install.sh cpu
+```
 
-`cd Lionare`
+For the CUDA 13.0 PyTorch build supported by the current installer:
 
-## Installation
+```bash
+bash scripts/install.sh cu130
+```
 
-Python 3.12 is required.
+The installer creates `venv/`, installs the LQIE data/pattern/OpenBB dependencies, PyTorch, and desktop dependencies, and checks the environment.
 
-For CUDA: `bash scripts/install.sh cu130`
+## Launch the workstation
 
-For CPU: `bash scripts/install.sh cpu`
+With WSLg or another working graphical display available:
 
-## Running the Professional Terminal service
+```bash
+bash launch.sh
+```
 
-Activate the environment using `source venv/bin/activate`.
+The launcher starts the local API if needed and then starts the native desktop. For native Windows desktop setup, see [the desktop guide](apps/lionare_desktop/README.md) and `install_desktop_windows.ps1`.
 
-Start the service using `python apps/lionare_terminal/server.py`.
+## Data Lake
 
-Default local address: `http://127.0.0.1:8765`
+The default local Data Lake is `~/lionare-data`. Data is expected to remain outside Git. Provider availability, licensing, rate limits, and local ingestion determine which datasets are present. See [Data Lake operations](docs/operations/data-lake.md).
 
-## Desktop
+## Development and validation
 
-See `apps/lionare_desktop/README.md` for native Windows setup.
+```bash
+source venv/bin/activate
+python -m pytest -q
+python -m compileall -q src apps scripts tests
+```
 
-## Testing
+See [development setup](docs/development/setup.md), [testing](docs/development/testing.md), and [contribution guidelines](CONTRIBUTING.md).
 
-Run `python -m pytest -q`.
+## Current limitations
 
-## Documentation
+- Market-data availability depends on configured providers and local ingestion; the platform must not fabricate live prices or candles.
+- The desktop chart area and some market views remain placeholders until suitable data feeds and adapters are integrated.
+- The multi-horizon MLP is an architecture; this repository does not establish production training, trained weights, or validated out-of-sample forecasts.
+- The fundamental trend routine is an experimental historical baseline, not a share-price forecast.
+- Pattern scores and harmonic completion levels are algorithmic outputs, not probabilities of profit.
+- Backtesting, transaction costs, data quality, look-ahead prevention, and walk-forward validation remain essential before any research output is used for decisions.
 
-- `docs/development/` — Developer guides.
-- `docs/lqie/` — Quantitative engine documentation.
-- `docs/architecture/` — Architecture.
-- `docs/operations/` — Operations.
-- `docs/releases/` — Release procedures.
+## Licensing
 
-## Development status
-
-Lionare is under active research and development.
-Live market feeds and complete portfolio and trading functionality
-are still under development.
-
-## License
-
-No open-source license has been declared.
+No project-wide open-source license has been declared. Third-party components retain their own licenses; vendored HarmonicPatterns source is accompanied by its upstream MIT license in `src/lqie/patterns/_vendor/`.

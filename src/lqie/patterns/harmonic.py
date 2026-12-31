@@ -1,6 +1,6 @@
 """HarmonicPatterns adapter for LQIE."""
 
-from harmonic_patterns import HarmonicDetector
+from lqie.patterns._vendor.harmonic_patterns import HarmonicDetector
 
 from lqie.patterns.types import PatternDetection
 

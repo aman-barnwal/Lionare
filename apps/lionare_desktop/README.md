@@ -1,73 +1,63 @@
-# Lionare Desktop 0.1.0
+# Lionare Desktop
 
-A native PySide6 desktop workstation shell for Lionare. It is intentionally separate from the existing `apps/lionare_terminal` browser UI and does not replace the LQIE or data-lake packages.
+Native PySide6 workstation for Lionare. The desktop is a Windows/WSLg application and communicates with the local Python service in `apps/lionare_api/`.
 
 ## Current capabilities
 
 - Native Qt desktop window; no browser is launched.
-- Dockable, floatable, closable panels with workspace presets.
-- Dashboard, Markets, Equity, Portfolio, News, Quant Lab, Data Lake and System workspaces.
-- Asynchronous connection to the existing local API (`/api/health`, `/api/overview`, `/api/companies`, `/api/news`, `/api/datasets`).
-- Local Parquet inventory from `~/lionare-data`.
-- Local layout persistence using Qt settings.
-- Desktop log at `~/lionare-data/operations/desktop/logs/lionare_desktop.log`.
-- Explicitly does not invent prices, candles, market breadth or portfolio performance.
+- Dashboard, Markets, Equity, Portfolio, News, Quant Lab, Data Lake, and System workspaces.
+- Asynchronous requests to the local API (including health, overview, companies, news, and datasets routes supported by the service/client).
+- Local layout persistence through Qt settings.
+- Local Data Lake inventory when the configured path is accessible.
+- No fabricated market prices, candles, breadth, or portfolio performance.
 
-## Terminal 1 — start the existing Lionare service in WSL Ubuntu
+## Recommended: WSL service + Windows desktop
+
+Start the API from WSL Ubuntu, in the Lionare repository root:
 
 ```bash
-cd /mnt/c/lionare
 source venv/bin/activate
-python3 apps/lionare_terminal/server.py
+python apps/lionare_api/server.py
 ```
 
-Keep this process running. It currently exposes the existing local service at `http://127.0.0.1:8765`.
+Keep the service running at `http://127.0.0.1:8765`.
 
-## Terminal 2 — run the native Windows desktop
-
-Open **Windows PowerShell** (not the WSL shell) and run:
+In Windows PowerShell, change to the Windows path of this repository and run:
 
 ```powershell
-cd C:\lionare
-py -3.12 -m venv .venv-desktop
-.\.venv-desktop\Scripts\python.exe -m pip install --upgrade pip
-.\.venv-desktop\Scripts\python.exe -m pip install -r apps\lionare_desktop\requirements.txt
-$env:LIONARE_API_URL = "http://127.0.0.1:8765"
-.\.venv-desktop\Scripts\python.exe apps\lionare_desktop\main.py
+./install_desktop_windows.ps1
 ```
 
-This keeps the Qt desktop dependencies out of the existing LQIE `venv`. The desktop uses Windows Python and communicates with the WSL service over localhost. If the API is not reachable, check `http://127.0.0.1:8765/api/health` from Windows first.
+The installer creates a separate `.venv-desktop`, installs Qt dependencies, checks API health, and starts the desktop. The API URL can be overridden:
 
-## Run inside WSLg (alternative)
+```powershell
+./install_desktop_windows.ps1 -ApiUrl "http://127.0.0.1:8765"
+```
+
+## Run inside WSLg
 
 ```bash
-cd /mnt/c/lionare
-python3 -m venv .venv-desktop
-source .venv-desktop/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r apps/lionare_desktop/requirements.txt
-python apps/lionare_desktop/main.py
+source venv/bin/activate
+python -m apps.lionare_desktop.main
 ```
 
-This requires a working WSLg graphical display. Prefer the Windows PowerShell instructions for a native Windows window.
+This requires a working WSLg/X11 display and PySide6 installed in the active environment.
 
 ## Environment variables
 
-- `LIONARE_API_URL` — backend base URL, defaults to `http://127.0.0.1:8765`.
-- `LIONARE_DATA_LAKE` — data lake root, defaults to `~/lionare-data` for the desktop user's home directory.
-- `LIONARE_REFRESH_INTERVAL_MS` — refresh cadence in milliseconds, defaults to 10000 (minimum 3000).
+- `LIONARE_API_URL`: API base URL; defaults to `http://127.0.0.1:8765`.
+- `LIONARE_DATA_LAKE`: Data Lake root; defaults to `~/lionare-data` for the desktop process.
+- `LIONARE_REFRESH_INTERVAL_MS`: refresh cadence in milliseconds; defaults to 10000 (minimum 3000).
 
-When running the desktop under Windows, set `LIONARE_DATA_LAKE` to the actual data-lake path visible to Windows if you also want its local storage inventory. The default is the Windows user's home directory, not the WSL home directory.
+When the desktop runs on Windows, its home directory differs from the WSL home directory. Set `LIONARE_DATA_LAKE` to a Windows-accessible path if the desktop should display the WSL Data Lake inventory.
 
-## Current limitations / next integration steps
+## Known limitations
 
-- The central chart is an honest placeholder. It is not a candlestick chart until a permitted OHLCV feed is integrated.
-- Watchlist rows show company identity and a pending price feed; no fake last prices are generated.
-- The app displays news and company names only when returned by the existing API in a recognised JSON list shape.
-- LQIE is detected as an installed package but is not executed in the GUI process. It must remain in the separate engine/service process.
-- The trendline detector still has a PyTrendline/pandas compatibility issue recorded in the project history; this UI does not patch it.
-- API routes `/api/health`, `/api/companies`, `/api/news` are expected from the current service. If your `server.py` changes route schema, update `services/backend_client.py` and panel adapters.
+- Some central chart/market views remain placeholders until a permitted OHLCV feed is integrated.
+- Watchlist prices remain pending when no quote provider is connected; the application does not invent values.
+- LQIE calculations run through the service/engine boundary; the desktop does not directly load trained models.
+- Forecasting models and research baselines are experimental; see `docs/models/model-cards/`.
 
-## Design and licences
+## Design and licensing
 
-This is an original Lionare layout, not a reproduction of Fincept or Bloomberg assets or branding. PySide6 is Qt's official Python binding. Review Qt's licensing obligations before distributing a commercial desktop binary.
+The layout is an original Lionare interface and does not reproduce Bloomberg or Fincept branding/assets. Review Qt/PySide6 licensing obligations before commercial distribution.

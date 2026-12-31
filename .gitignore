@@ -59,3 +59,13 @@ Thumbs.db
 # Hidden local virtual environments
 /.venvs/
 **/.venvs/
+
+# Local desktop environment and generated model weights
+/.venv-desktop/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Local Data Lake / generated outputs (keep outside the repository)
+/lionare-data/
