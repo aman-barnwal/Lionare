@@ -29,9 +29,11 @@ data = [
 patterns = [
     "pandas",
     "TA-Lib",
-    "pytrendline",
+    "pytrendline @ git+https://github.com/ednunezg/pytrendline.git@d575f958818089a41e669262ae843e287251d072",
     "ruptures",
-    "harmonicpatterns",
+    "mplfinance>=0.12.10b0",
+    "ipython>=8.0",
+    "six>=1.16",
 ]
 
 ml = [
@@ -55,9 +57,11 @@ all = [
     "scikit-learn>=1.9",
     "pandas",
     "TA-Lib",
-    "pytrendline",
+    "pytrendline @ git+https://github.com/ednunezg/pytrendline.git@d575f958818089a41e669262ae843e287251d072",
     "ruptures",
-    "harmonicpatterns",
+    "mplfinance>=0.12.10b0",
+    "ipython>=8.0",
+    "six>=1.16",
     "torch>=2.0",
     "openbb-core[pandas]",
     "openbb-sec",

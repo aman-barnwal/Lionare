@@ -1,4 +1,5 @@
 """Local JSON API for the native Lionare Professional Terminal."""
+import re
 
 import json
 import csv
@@ -11,7 +12,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 import polars as pl
 
 from lqie.data.lake import DataLakeClient, LakePaths
-from lqie.models.fundamental_trend import forecast_annual_metric
+from lqie.models.baselines import forecast_annual_metric
 
 LAKE = LakePaths().ensure()
 

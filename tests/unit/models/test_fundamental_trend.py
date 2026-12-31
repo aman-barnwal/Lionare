@@ -1,6 +1,6 @@
 import pytest
 
-from lqie.models.fundamental_trend import forecast_annual_metric
+from lqie.models.baselines import forecast_annual_metric
 
 
 def test_positive_metric_forecast():

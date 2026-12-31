@@ -236,7 +236,7 @@ def run_validation(repo: Path, env: dict[str, str], log_dir: Path, mode: str) ->
     checks: list[dict[str, Any]] = []
     commands: list[tuple[str, list[str]]] = []
     if mode in {"pattern", "all"}:
-        commands.append(("pattern_tests", [sys.executable, "-m", "pytest", "-v", "tests/test_pattern_engine.py"]))
+        commands.append(("pattern_tests", [sys.executable, "-m", "pytest", "-v", "tests/unit/patterns/test_pattern_engine.py"]))
     if mode == "all":
         commands.append(("full_test_suite", [sys.executable, "-m", "pytest", "-q"]))
         commands.append(("compile_check", [sys.executable, "-m", "compileall", "-q", "src/lqie", "scripts", "tests"]))
@@ -295,9 +295,9 @@ def main() -> int:
     parser.add_argument("--no-zip", action="store_true", help="Do not create a ZIP copy of the run folder")
     args = parser.parse_args()
 
-    repo = Path.cwd().resolve()
+    repo = Path(__file__).resolve().parents[2]
     input_file = Path(args.file).expanduser().resolve()
-    runner = repo / "scripts" / "run_lqie_patterns.py"
+    runner = repo / "scripts" / "lqie" / "run_patterns.py"
     if not input_file.is_file():
         parser.error(f"Input file does not exist: {input_file}")
     if not runner.is_file():

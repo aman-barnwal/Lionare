@@ -49,7 +49,7 @@ if api_ready; then
 else
     echo "Starting Lionare internal API..."
 
-    "$PYTHON" apps/lionare_terminal/server.py > "$API_LOG" 2>&1 &
+    "$PYTHON" apps/lionare_api/server.py > "$API_LOG" 2>&1 &
     SERVER_PID=$!
 
     READY=0

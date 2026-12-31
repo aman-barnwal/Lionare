@@ -2,50 +2,41 @@
 
 Thank you for contributing to Lionare and LQIE.
 
-## Requirements
-- Python >=3.12 and <3.14
-- Git and pip
-- PyTorch for neural network tests
+## Environment
 
-## Installation
-Clone the repository and enter its directory.
+- Python `>=3.12,<3.14`
+- Git
+- A Python 3.12 virtual environment
+- Platform-specific dependencies installed with `bash scripts/install.sh cpu` where supported
 
-    git clone https://github.com/aman-barnwal/Lionare.git
-    cd Lionare
+## Verify changes
 
-Create a virtual environment.
+From the repository root, with the project environment active:
 
-    python3 -m venv .venv
-    source .venv/bin/activate
-    python -m pip install --upgrade pip
-    python -m pip install -e ".[dev]"
+```bash
+python -m compileall -q src apps scripts tests
+python -m pytest -q
+python -m pip check
+```
 
-Install CPU PyTorch for testing.
+For pattern changes, also run:
 
-    python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+```bash
+python -m pytest -q tests/unit/patterns
+```
 
-## Verification
+## Engineering guidelines
 
-    python -m compileall -q src
-    python -m pytest -q
+1. Keep financial calculations deterministic, documented, and testable.
+2. Validate numerical inputs, missing values, time zones, and edge cases.
+3. Prevent look-ahead bias, target leakage, survivorship bias, and accidental data snooping.
+4. Split time-series data chronologically and prefer walk-forward evaluation.
+5. Include transaction costs and realistic execution assumptions in backtests.
+6. Preserve data provenance, timestamps, units, and source limitations.
+7. Add tests for new mathematical functionality and for integration boundaries.
+8. Never commit API keys, credentials, private datasets, local Data Lake content, or trained checkpoints.
+9. Keep third-party notices and licenses when vendoring or adapting dependencies.
 
-## Contribution Guidelines
+## Pull requests
 
-1. Keep financial calculations deterministic and testable.
-2. Validate numerical inputs and edge cases.
-3. Avoid look-ahead bias in financial forecasting.
-4. Preserve chronological separation between training and evaluation.
-5. Add tests for new mathematical functionality.
-6. Never commit credentials, API keys or private datasets.
-7. Keep contributions focused and document technical decisions.
-
-## Pull Requests
-
-1. Create a separate feature branch.
-2. Make a focused contribution.
-3. Run relevant tests.
-4. Use descriptive commit messages.
-5. Explain changes and verification in the pull request.
-6. Link related issues using GitHub closing keywords.
-
-Thank you for helping improve Lionare.
+Use a focused branch, explain the technical rationale, list tests performed, disclose known limitations, and avoid claiming predictive performance without out-of-sample evidence.
